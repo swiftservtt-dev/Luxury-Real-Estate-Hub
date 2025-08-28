@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Luxury Real Estate Hub</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { color-scheme: light; }
+    body { background:#f9fafb; }
+    /* dropdown helper */
+    .dropdown .menu { display:none; }
+    .dropdown.dropdown-active .menu { display:block; }
+    /* section helper */
+    .page-section { display:none; }
+  </style>
+</head>
+<body class="text-gray-800">
+
+  <!-- Header / Navigation -->
+  <header class="bg-white shadow sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="#home" class="text-2xl font-extrabold text-indigo-600 nav-link">Luxury Real Estate Hub</a>
+
+      <nav class="hidden md:flex items-center gap-6 font-medium">
+        <!-- HOME DROPDOWN -->
+        <div class="relative dropdown">
+          <button class="flex items-center gap-1 hover:text-indigo-600">
+            Home
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.3 7.3a1 1 0 011.4 0L10 10.6l3.3-3.3a1 1 0 111.4 1.4l-4 4a1 1 0 01-1.4 0l-4-4a1 1 0 010-1.4z" clip-rule="evenodd"/></svg>
+          </button>
+          <div class="menu absolute mt-2 bg-white rounded shadow-lg py-2 w-44">
+            <a href="#home" class="block px-4 py-2 hover:bg-gray-100 nav-link">Home</a>
+            <a href="#about" class="block px-4 py-2 hover:bg-gray-100 nav-link">About Us</a>
+          </div>
+        </div>
+
+        <!-- PROPERTIES DROPDOWN -->
+        <div class="relative dropdown">
+          <button class="flex items-center gap-1 hover:text-indigo-600">
+            Properties
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.3 7.3a1 1 0 011.4 0L10 10.6l3.3-3.3a1 1 0 111.4 1.4l-4 4a1 1 0 01-1.4 0l-4-4a1 1 0 010-1.4z" clip-rule="evenodd"/></svg>
+          </button>
+          <div class="menu absolute mt-2 bg-white rounded shadow-lg py-2 w-56">
+            <a href="#properties-overview" class="block px-4 py-2 hover:bg-gray-100 nav-link">Browse All Listings</a>
+            <div class="px-4 py-2 text-xs uppercase tracking-wider text-gray-400">Residential</div>
+            <a href="#residential" class="block px-4 py-2 hover:bg-gray-100 nav-link">Residential</a>
+            <div class="px-4 py-2 text-xs uppercase tracking-wider text-gray-400">Commercial</div>
+            <a href="#commercial" class="block px-4 py-2 hover:bg-gray-100 nav-link">Commercial</a>
+          </div>
+        </div>
+
+        <a href="#featured-development" class="hover:text-indigo-600 nav-link">Featured Development</a>
+
+        <!-- SERVICES DROPDOWN -->
+        <div class="relative dropdown">
+          <button class="flex items-center gap-1 hover:text-indigo-600">
+            Services
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.3 7.3a1 1 0 011.4 0L10 10.6l3.3-3.3a1 1 0 111.4 1.4l-4 4a1 1 0 01-1.4 0l-4-4a1 1 0 010-1.4z" clip-rule="evenodd"/></svg>
+          </button>
+          <div class="menu absolute mt-2 bg-white rounded shadow-lg py-2 w-56">
+            <a href="#get-pre-approved" class="block px-4 py-2 hover:bg-gray-100 nav-link">Get Pre-Approved</a>
+            <a href="#mortgage-calculator" class="block px-4 py-2 hover:bg-gray-100 nav-link">Mortgage Calculator</a>
+          </div>
+        </div>
+
+        <a href="#newsletter" class="hover:text-indigo-600 nav-link">Newsletter</a>
+        <a href="#contact" class="hover:text-indigo-600 nav-link">Contact</a>
+      </nav>
+
+      <!-- Mobile menu button -->
+      <button id="mobile-menu-btn" class="md:hidden p-2 rounded hover:bg-gray-100" aria-label="Toggle menu">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden border-t bg-white hidden">
+      <div class="p-3 space-y-2">
+        <details class="group">
+          <summary class="flex items-center justify-between p-2 rounded hover:bg-gray-50 cursor-pointer">
+            <span>Home</span><span>▾</span>
+          </summary>
+          <div class="pl-4 py-2">
+            <a href="#home" class="block py-2 nav-link">Home</a>
+            <a href="#about" class="block py-2 nav-link">About Us</a>
+          </div>
+        </details>
+
+        <details class="group">
+          <summary class="flex items-center justify-between p-2 rounded hover:bg-gray-50 cursor-pointer">
+            <span>Properties</span><span>▾</span>
+          </summary>
+          <div class="pl-4 py-2">
+            <a href="#properties-overview" class="block py-2 nav-link">Browse All Listings</a>
+            <a href="#residential" class="block py-2 nav-link">Residential</a>
+            <a href="#commercial" class="block py-2 nav-link">Commercial</a>
+          </div>
+        </details>
+
+        <a href="#featured-development" class="block p-2 rounded hover:bg-gray-50 nav-link">Featured Development</a>
+
+        <details class="group">
+          <summary class="flex items-center justify-between p-2 rounded hover:bg-gray-50 cursor-pointer">
+            <span>Services</span><span>▾</span>
+          </summary>
+          <div class="pl-4 py-2">
+            <a href="#get-pre-approved" class="block py-2 nav-link">Get Pre-Approved</a>
+            <a href="#mortgage-calculator" class="block py-2 nav-link">Mortgage Calculator</a>
+          </div>
+        </details>
+
+        <a href="#newsletter" class="block p-2 rounded hover:bg-gray-50 nav-link">Newsletter</a>
+        <a href="#contact" class="block p-2 rounded hover:bg-gray-50 nav-link">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="page-section">
+      <div class="relative">
+        <!-- Hero image placeholder (replace src with client’s image URL) -->
+        <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=1920&auto=format&fit=crop" alt="Luxury property" class="w-full h-[65vh] object-cover" />
+        <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+          <div class="text-center text-white px-6">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4">Find Your Luxury Property</h1>
+            <p class="text-lg md:text-xl mb-8">Modern listings across Trinidad & Tobago</p>
+            <button id="browse-btn" class="bg-white text-indigo-700 font-bold px-6 py-3 rounded-full hover:bg-indigo-50">
+              Browse All Listings
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT (single agent + company) -->
+    <section id="about" class="page-section container mx-auto px-4 py-12">
+      <h2 class="text-4xl font-bold text-center mb-8">About Luxury Real Estate Hub</h2>
+      <div class="max-w-4xl mx-auto grid md:grid-cols-3 gap-8 items-start">
+        <div class="md:col-span-1 bg-white p-6 rounded-xl shadow">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop" alt="Agent" class="w-40 h-40 rounded-full object-cover mx-auto mb-4">
+          <h3 class="text-xl font-bold text-center">[Owner’s Name]</h3>
+          <p class="text-center text-indigo-600">Licensed Real Estate Agent</p>
+          <div class="mt-4 text-sm text-gray-600 space-y-1">
+            <p><strong>Phone:</strong> +1 (868) 555-1234</p>
+            <p><strong>Email:</strong> info@luxhub.tt</p>
+            <p><strong>Location:</strong> Trinidad & Tobago</p>
+          </div>
+        </div>
+        <div class="md:col-span-2 bg-white p-6 rounded-xl shadow">
+          <h4 class="text-2xl font-semibold mb-3">Who We Are</h4>
+          <p class="text-gray-700 mb-4">
+            Luxury Real Estate Hub specializes in premium residential and commercial properties across Trinidad & Tobago.
+            We provide tailored guidance from discovery to close, supported by local market expertise and a network of trusted partners.
+          </p>
+          <h4 class="text-2xl font-semibold mb-3">What We Do</h4>
+          <ul class="list-disc pl-5 space-y-2 text-gray-700">
+            <li>Property sourcing & negotiations</li>
+            <li>Development marketing & launch support</li>
+            <li>Buyer pre-approval and mortgage guidance</li>
+            <li>End-to-end transaction management</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROPERTIES OVERVIEW (Browse All Listings) -->
+    <section id="properties-overview" class="page-section container mx-auto px-4 py-12">
+      <h2 class="text-4xl font-bold text-center mb-10">Browse All Listings</h2>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-white p-6 rounded-xl shadow">
+          <h3 class="text-2xl font-semibold mb-2">Residential</h3>
+          <p class="text-gray-600 mb-4">Explore rentals, homes, and land.</p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#residential" class="px-4 py-2 rounded bg-indigo-100 text-indigo-700 nav-link">View Residential</a>
+            <a href="#residential" data-tab="rentals" class="px-4 py-2 rounded bg-gray-100 text-gray-700 nav-link">Rentals</a>
+            <a href="#residential" data-tab="homes" class="px-4 py-2 rounded bg-gray-100 text-gray-700 nav-link">Homes</a>
+            <a href="#residential" data-tab="land" class="px-4 py-2 rounded bg-gray-100 text-gray-700 nav-link">Land</a>
+          </div>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow">
+          <h3 class="text-2xl font-semibold mb-2">Commercial</h3>
+          <p class="text-gray-600 mb-4">Explore buildings, land, and storefronts.</p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#commercial" class="px-4 py-2 rounded bg-indigo-100 text-indigo-700 nav-link">View Commercial</a>
+            <a href="#commercial" data-tab="buildings" class="px-4 py-2 rounded bg-gray-100 text-gray-700 nav-link">Buildings</a>
+            <a href="#commercial" data-tab="land" class="px-4 py-2 rounded bg-gray-100 text-gray-700 nav-link">Land</a>
+            <a href="#commercial" data-tab="storefronts" class="px-4 py-2 rounded bg-gray-100 text-gray-700 nav-link">Storefronts</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESIDENTIAL -->
+    <section id="residential" class="page-section container mx-auto px-4 py-12">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-4xl font-bold">Residential</h2>
+        <div class="flex gap-2">
+          <button class="res-tab px-4 py-2 rounded bg-indigo-600 text-white" data-target="rentals">Rentals</button>
+          <button class="res-tab px-4 py-2 rounded bg-gray-200" data-target="homes">Homes</button>
+          <button class="res-tab px-4 py-2 rounded bg-gray-200" data-target="land">Land</button>
+        </div>
+      </div>
+      <!-- Rentals -->
+      <div id="res-rentals" class="res-panel">
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-xl shadow overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1501183638710-841dd1904471?q=80&w=1200&auto=format&fit=crop" class="h-40 w-full object-cover" alt="">
+            <div class="p-4">
+              <h3 class="font-semibold text-lg">City Apartment</h3>
+              <p class="text-indigo-600 font-bold">$1,800/mo • Port of Spain</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl shadow overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1597047084897-51e81819a499?q=80&w=1200&auto=format&fit=crop" class="h-40 w-full object-cover" alt="">
+            <div class="p-4">
+              <h3 class="font-semibold text-lg">Townhouse</h3>
+              <p class="text-indigo-600 font-bold">$2,200/mo • San Fernando</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl shadow overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1464316325666-63beaf639dbb?q=80&w=1200&auto=format&fit=crop" class="h-40 w-full object-cover" alt="">
+            <div class="p-4">
+              <h3 class="font-semibold text-lg">Studio</h3>
+              <p class="text-indigo-600 font-bold">$1,200/mo • Chaguanas</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Homes -->
+      <div id="res-homes" class="res-panel hidden">
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-xl shadow overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=1200&auto=format&fit=crop" class="h-40 w-full object-cover" alt="">
+            <div class="p-4">
+              <h3 class="font-semibold text-lg">Family Home</h3>
+              <p class="text-indigo-600 font-bold">$750,000 • Diego Martin</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl shadow overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=1200&auto=format&fit=crop" class="h-40 w-full object-cover" alt="">
+            <div class="p-4">
+              <h3 class="font-semibold text-lg">Modern Villa</h3>
+              <p class="text-indigo-600 font-bold">$1,200,000 • Maraval</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl shadow overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1560448075-bb4bfc8c0f11?q=80&w=1200&auto=format&fit=crop" class="h-40 w-full object-cover" alt="">
+            <div class="p-4">
+              <h3 class="font-semibold text-lg">Cozy Bungalow</h3>
+              <p class="text-indigo-600 font-bold">$520,000 • Arima</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Land -->
+      <div id="res-land" class="res-panel hidden">
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-xl shadow overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop" class="h-40 w-full object-cover" alt="">
+            <div class="p-4">
+              <h3 class="font-semibold text-lg">Residential Plot</h3>
+              <p class="text-indigo-600 font-bold">$150,000 • Sangre Grande</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl shadow overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1464820453369-31d2c0b651af?q=80&w=1200&auto=format&fit=crop" class="h-40 w-full object-cover" alt="">
+            <div class="p-4">
+              <h3 class="font-semibold text-lg">Hillside Lot</h3>
+              <p class="text-indigo-600 font-bold">$200,000 • Tobago</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl shadow overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1200&auto=format&fit=crop" class="h-40 w-full object-cover" alt="">
+            <div class="p-4">
+              <h3 class="font-semibold text-lg">Suburban Parcel</h3>
+              <p class="text-indigo-600 font-bold">$180,000 • Trincity</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMERCIAL -->
+    <section id="commercial" class="page-section container mx-auto px-4 py-12">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-4xl font-bold">Commercial</h2>
+        <div class="flex gap-2">
+          <button class="com-tab px-4 py-2 rounded bg-indigo-600 text-white" data-target="buildings">Buildings</button>
+          <button class="com-tab px-4 py-2 rounded bg-gray-200" data-target="land">Land</button>
+          <button class="com-tab px-4 py-2 rounded bg-gray-200" data-target="storefronts">Storefronts</button>
+        </div>
+      </div>
+      <!-- Buildings -->
+      <div id="com-buildings" class="com-panel">
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-xl shadow overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1501183638710-841dd1904471?q=80&w=1200&auto=format&fit=crop" class="h-40 w-full object-cover" alt="">
+            <div class="p-4">
+              <h3 class="font-semibold text-lg">Retail Building</h3>
+              <p class="text-indigo-600 font-bold">$950,000 • San Juan</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl shadow overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?q=80&w=1200&auto=format&fit=crop" class="h-40 w-full object-cover" alt="">
+            <div class="p-4">
+              <h3 class="font-semibold text-lg">Office Tower Floor</h3>
+              <p class="text-indigo-600 font-bold">$3,500/mo • Port of Spain</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl shadow overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=1200&auto=format&fit=crop" class="h-40 w-full object-cover" alt="">
+            <div class="p-4">
+              <h3 class="font-semibold text-lg">Warehouse</h3>
+              <p class="text-indigo-600 font-bold">$1.2M • Couva</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Land -->
+      <div id="com-land" class="com-panel hidden">
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-xl shadow overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop" class="h-40 w-full object-cover" alt="">
+            <div class="p-4">
+              <h3 class="font-semibold text-lg">Industrial Lot</h3>
+              <p class="text-indigo-600 font-bold">$400,000 • Caroni</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl shadow overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1464820453369-31d2c0b651af?q=80&w=1200&auto=format&fit=crop" class="h-40 w-full object-cover" alt="">
+            <div class="p-4">
+              <h3 class="font-semibold text-lg">Highway Access</h3>
+              <p class="text-indigo-600 font-bold">$650,000 • Claxton Bay</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl shadow overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1200&auto=format&fit=crop" class="h-40 w-full object-cover" alt="">
+            <div class="p-4">
+              <h3 class="font-semibold text-lg">Corner Parcel</h3>
+              <p class="text-indigo-600 font-bold">$520,000 • Aranguez</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Storefronts -->
+      <div id="com-storefronts" class="com-panel hidden">
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-xl shadow overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=1200&auto=format&fit=crop" class="h-40 w-full object-cover" alt="">
+            <div class="p-4">
+              <h3 class="font-semibold text-lg">Mall Unit</h3>
+              <p class="text-indigo-600 font-bold">$7,500/mo • Gulf City</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl shadow overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1542117895-4f16f1a30b81?q=80&w=1200&auto=format&fit=crop" class="h-40 w-full object-cover" alt="">
+            <div class="p-4">
+              <h3 class="font-semibold text-lg">High Street Shop</h3>
+              <p class="text-indigo-600 font-bold">$12,000/mo • San Fernando</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl shadow overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1491555103944-7c647fd857e6?q=80&w=1200&auto=format&fit=crop" class="h-40 w-full object-cover" alt="">
+            <div class="p-4">
+              <h3 class="font-semibold text-lg">Corner Retail</h3>
+              <p class="text-indigo-600 font-bold">$9,800/mo • Chaguanas</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED DEVELOPMENT -->
+    <section id="featured-development" class="page-section container mx-auto px-4 py-12">
+      <h2 class="text-4xl font-bold text-center mb-8">Featured Development</h2>
+      <div class="grid md:grid-cols-2 gap-8 items-start">
+        <div class="bg-white rounded-xl shadow overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1501183638710-841dd1904471?q=80&w=1600&auto=format&fit=crop" alt="" class="w-full h-64 object-cover">
+          <div class="p-6">
+            <h3 class="text-2xl font-semibold mb-2">The Azure Residences</h3>
+            <p class="text-gray-700">A premium seaside development featuring modern residences, amenities, and panoramic views. Limited units available.</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl shadow p-6">
+          <h4 class="text-xl font-semibold mb-3">Highlights</h4>
+          <ul class="list-disc pl-5 space-y-2 text-gray-700 mb-4">
+            <li>1–3 bedroom units</li>
+            <li>Pool • Gym • 24/7 Security</li>
+            <li>Minutes from shopping & dining</li>
+          </ul>
+          <h4 class="text-xl font-semibold mb-3">Location</h4>
+          <div class="aspect-video w-full overflow-hidden rounded-lg border">
+            <!-- Map placeholder; replace src with real map/share link if desired -->
+            <iframe class="w-full h-full" src="https://www.openstreetmap.org/export/embed.html?bbox=-61.9%2C10.3%2C-60.9%2C11.3&layer=mapnik" frameborder="0"></iframe>
+          </div>
+          <a href="#contact" class="mt-6 inline-block bg-indigo-600 text-white px-6 py-3 rounded hover:bg-indigo-700 nav-link">Request Brochure</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GET PRE-APPROVED -->
+    <section id="get-pre-approved" class="page-section container mx-auto px-4 py-12">
+      <h2 class="text-4xl font-bold text-center mb-8">Get Pre-Approved</h2>
+      <form class="max-w-xl mx-auto bg-white p-6 rounded-xl shadow space-y-4">
+        <div>
+          <label class="block font-semibold mb-1">Full Name</label>
+          <input type="text" class="w-full p-3 border rounded" placeholder="Your name" required>
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Email</label>
+          <input type="email" class="w-full p-3 border rounded" placeholder="you@example.com" required>
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Phone</label>
+          <input type="tel" class="w-full p-3 border rounded" placeholder="+1 (868) 000-0000">
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Estimated Budget (TTD)</label>
+          <input type="number" class="w-full p-3 border rounded" placeholder="400000" min="0">
+        </div>
+        <button type="submit" class="w-full bg-indigo-600 text-white font-bold py-3 rounded hover:bg-indigo-700">Submit</button>
+      </form>
+    </section>
+
+    <!-- MORTGAGE CALCULATOR -->
+    <section id="mortgage-calculator" class="page-section container mx-auto px-4 py-12">
+      <h2 class="text-4xl font-bold text-center mb-8">Mortgage Calculator</h2>
+      <div class="max-w-md mx-auto bg-white p-6 rounded-xl shadow">
+        <label class="block mb-1 font-semibold">Loan Amount (TTD)</label>
+        <input id="loan-amount" type="number" class="w-full p-3 border rounded mb-3" value="400000">
+        <label class="block mb-1 font-semibold">Interest Rate (%)</label>
+        <input id="interest-rate" type="number" step="0.01" class="w-full p-3 border rounded mb-3" value="4.5">
+        <label class="block mb-1 font-semibold">Loan Term (Years)</label>
+        <input id="loan-term" type="number" class="w-full p-3 border rounded mb-4" value="30">
+        <button id="calculate-btn" class="w-full bg-indigo-600 text-white font-bold py-3 rounded hover:bg-indigo-700">Calculate</button>
+        <p class="mt-4 text-lg font-semibold">Estimated Monthly Payment: <span id="monthly-payment" class="text-indigo-600">TTD 0.00</span></p>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section id="newsletter" class="page-section container mx-auto px-4 py-12">
+      <h2 class="text-3xl font-bold text-center mb-4">Sign Up for Our Newsletter</h2>
+      <p class="text-center text-gray-600 mb-6">Get new listings and market news in your inbox.</p>
+      <form class="max-w-md mx-auto flex gap-2">
+        <input type="email" placeholder="your@email.com" class="flex-1 p-3 border rounded" required>
+        <button type="submit" class="bg-indigo-600 text-white font-bold px-5 rounded hover:bg-indigo-700">Subscribe</button>
+      </form>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="page-section container mx-auto px-4 py-12">
+      <h2 class="text-4xl font-bold text-center mb-8">Contact</h2>
+      <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
+        <form class="bg-white p-6 rounded-xl shadow space-y-4">
+          <div>
+            <label class="block font-semibold mb-1">Name</label>
+            <input type="text" class="w-full p-3 border rounded" required>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Email</label>
+            <input type="email" class="w-full p-3 border rounded" required>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Message</label>
+            <textarea class="w-full p-3 border rounded" rows="4" required></textarea>
+          </div>
+          <button class="w-full bg-indigo-600 text-white font-bold py-3 rounded hover:bg-indigo-700">Send</button>
+        </form>
+        <div class="bg-white p-6 rounded-xl shadow">
+          <h3 class="text-xl font-semibold mb-2">Office (Trinidad & Tobago)</h3>
+          <p class="text-gray-700">123 Innovation Drive, Port of Spain</p>
+          <p class="text-gray-700">Phone: +1 (868) 555-1234</p>
+          <p class="text-gray-700">Email: info@luxhub.tt</p>
+          <div class="mt-4 aspect-video rounded overflow-hidden border">
+            <iframe class="w-full h-full" src="https://www.openstreetmap.org/export/embed.html?bbox=-61.9%2C10.3%2C-60.9%2C11.3&layer=mapnik" frameborder="0"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-white mt-12">
+    <div class="container mx-auto px-4 py-10 grid md:grid-cols-4 gap-8">
+      <div>
+        <h3 class="font-bold text-lg mb-2">Luxury Real Estate Hub</h3>
+        <p class="text-gray-300">Premium property services across Trinidad & Tobago.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">Contact</h4>
+        <p class="text-gray-300">123 Innovation Drive, Port of Spain</p>
+        <p class="text-gray-300">Phone: +1 (868) 555-1234</p>
+        <p class="text-gray-300">Email: info@luxhub.tt</p>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">Socials</h4>
+        <div class="flex gap-3 text-gray-300">
+          <a href="#" class="hover:text-white">Facebook</a>
+          <a href="#" class="hover:text-white">Instagram</a>
+          <a href="#" class="hover:text-white">LinkedIn</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">Newsletter</h4>
+        <p class="text-gray-300">Get updates on new listings.</p>
+        <a href="#newsletter" class="underline nav-link">Subscribe</a>
+      </div>
+    </div>
+    <div class="border-t border-white/10 text-center text-gray-400 text-sm py-4">
+      © <span id="year"></span> Luxury Real Estate Hub. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Elements
+    const sections = document.querySelectorAll('.page-section');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const dropdowns = document.querySelectorAll('.dropdown');
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    // Show one section, hide others
+    function showSection(id) {
+      sections.forEach(s => s.style.display = 'none');
+      const el = document.querySelector(id);
+      if (el) { el.style.display = 'block'; window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    }
+
+    // Close all dropdowns
+    function closeDropdowns() {
+      dropdowns.forEach(d => d.classList.remove('dropdown-active'));
+    }
+
+    // Nav link handling
+    navLinks.forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const hash = a.getAttribute('href');
+        const desiredTab = a.dataset?.tab;
+        showSection(hash);
+        // optional deep tab switch for res/com
+        if (hash === '#residential' && desiredTab) switchResTab(desiredTab);
+        if (hash === '#commercial' && desiredTab) switchComTab(desiredTab);
+        history.replaceState(null, '', hash);
+        closeDropdowns();
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Dropdown toggles (desktop)
+    document.querySelectorAll('.dropdown > button').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const parent = btn.parentElement;
+        parent.classList.toggle('dropdown-active');
+        // close siblings
+        dropdowns.forEach(d => { if (d !== parent) d.classList.remove('dropdown-active'); });
+      });
+    });
+    document.addEventListener('click', () => closeDropdowns());
+
+    // Mobile menu
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Home "Browse All Listings" button
+    document.getElementById('browse-btn').addEventListener('click', () => {
+      showSection('#properties-overview');
+      history.replaceState(null, '', '#properties-overview');
+      closeDropdowns();
+    });
+
+    // Tabs: Residential
+    const resTabs = document.querySelectorAll('.res-tab');
+    function switchResTab(target) {
+      resTabs.forEach(b => b.classList.replace('bg-indigo-600', 'bg-gray-200'));
+      resTabs.forEach(b => b.classList.replace('text-white', 'text-black'));
+      document.querySelectorAll('.res-panel').forEach(p => p.classList.add('hidden'));
+      const btn = Array.from(resTabs).find(b => b.dataset.target === target);
+      if (btn) {
+        btn.classList.replace('bg-gray-200', 'bg-indigo-600');
+        btn.classList.replace('text-black', 'text-white');
+      }
+      const panel = document.getElementById(`res-${target}`);
+      if (panel) panel.classList.remove('hidden');
+    }
+    resTabs.forEach(btn => btn.addEventListener('click', () => switchResTab(btn.dataset.target)));
+    switchResTab('rentals');
+
+    // Tabs: Commercial
+    const comTabs = document.querySelectorAll('.com-tab');
+    function switchComTab(target) {
+      comTabs.forEach(b => b.classList.replace('bg-indigo-600', 'bg-gray-200'));
+      comTabs.forEach(b => b.classList.replace('text-white', 'text-black'));
+      document.querySelectorAll('.com-panel').forEach(p => p.classList.add('hidden'));
+      const btn = Array.from(comTabs).find(b => b.dataset.target === target);
+      if (btn) {
+        btn.classList.replace('bg-gray-200', 'bg-indigo-600');
+        btn.classList.replace('text-black', 'text-white');
+      }
+      const panel = document.getElementById(`com-${target}`);
+      if (panel) panel.classList.remove('hidden');
+    }
+    comTabs.forEach(btn => btn.addEventListener('click', () => switchComTab(btn.dataset.target)));
+    switchComTab('buildings');
+
+    // Mortgage calculator
+    document.getElementById('calculate-btn').addEventListener('click', () => {
+      const P = parseFloat(document.getElementById('loan-amount').value || '0');
+      const r = (parseFloat(document.getElementById('interest-rate').value || '0') / 100) / 12;
+      const n = (parseFloat(document.getElementById('loan-term').value || '0')) * 12;
+      const out = document.getElementById('monthly-payment');
+      if (P <= 0 || n <= 0) { out.textContent = 'TTD 0.00'; return; }
+      const M = (r === 0) ? (P / n) : P * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      out.textContent = `TTD ${M.toFixed(2)}`;
+    });
+
+    // Initial route
+    const start = window.location.hash || '#home';
+    showSection(start);
+  </script>
+</body>
+</html>
